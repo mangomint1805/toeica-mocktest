@@ -25,7 +25,7 @@ Mở đường link ở trên, chọn bài thầy đã giao rồi bấm **Làm b
 | 3 | Mock Test 1 · Part 1 | Photographs · 10 câu · 10 phút · có phần nghe | ✅ Đã mở |
 | 6 | Mock Test 2 · Part 2 | Question–Response · 25 câu · 15 phút · có phần nghe | ✅ Đã mở |
 | 10 | Mock Test 3 · Part 5, 6 | Incomplete Sentences & Text Completion · 46 câu · 46 phút | ✅ Đã mở |
-| 12 | **Progress Test 1** (giữa khóa) | Nghe và Đọc (Part 1, 2, 5, 6) · 77 câu · 65 phút · có phần nghe | ✅ Đã mở |
+| 12 | **Progress Test 1** (giữa khóa) | Kiểm tra giữa khóa · Nghe và Đọc | ⏳ Chưa mở |
 | 15 | Mock Test 4 · Part 3 | Conversations · 39 câu · 24 phút · có phần nghe | ✅ Đã mở |
 | 19 | Mock Test 5 · Part 4 | Talks · 30 câu · 20 phút · có phần nghe | ✅ Đã mở |
 | 22 | Mock Test 6 · Part 7 | Reading Comprehension · 54 câu · 55 phút | ✅ Đã mở |
