@@ -46,3 +46,11 @@ Mở đường link ở trên, chọn bài thầy đã giao rồi bấm **Làm b
 2. Upload file bài kiểm tra vào repo: **Add file → Upload files → Commit changes**.
 3. Mở `index.html` → bấm ✏️, tìm dòng của bài đó và điền đúng tên file vào `file: ""`, rồi commit.
 4. Đợi 1–2 phút, vào trang làm bài thử một lần, kiểm tra kết quả đã về Google Sheet thì xóa dòng thử đó đi.
+
+**Khoá bài theo lịch học (`lich.js`):**
+
+- Bài của buổi nào tự mở từ 0h ngày học buổi đó, tính riêng cho từng lớp. Bạn nào có link thẳng mà chưa tới buổi cũng không bắt đầu được.
+- Thêm lớp mới hoặc đổi lịch: sửa bảng `LOP` trong `lich.js` (giống `SN_CLASSES` ở summary-new).
+- Muốn mở sớm: thêm `hocToi: <số buổi>` vào dòng của lớp.
+- Thầy xem hết mọi bài: thêm `?gv` vào cuối link trang chủ (`?gv=0` để tắt).
+- Thêm bài mới: khai báo mã đề và số buổi trong bảng `BUOI`, rồi thêm 2 dòng script gọi `lich.js` ở cuối file bài.

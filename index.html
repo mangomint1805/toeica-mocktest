@@ -58,14 +58,25 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;}
   .stop.open .dot{animation:pulse 2.4s ease-out 1;}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(168,105,26,.35);}100%{box-shadow:0 0 0 14px rgba(168,105,26,0);}}
 }
+.lop{margin:0 0 8px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;}
+.lop label{display:block;font-weight:600;margin:0 0 8px;}
+.lop select{width:100%;font:inherit;font-size:16px;padding:11px 12px;min-height:48px;border:1.5px solid var(--amber);border-radius:10px;background:var(--card);color:var(--ink);}
+.lop select:focus-visible{outline:3px solid var(--amber);outline-offset:2px;}
+.lop p{margin:8px 0 0;font-size:14px;color:var(--dim);}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>Bài kiểm tra TOEIC A</h1>
-    <p>Các bài kiểm tra theo lịch học của lớp. Bài nào đã mở thì bấm vào để làm, các bài còn lại thầy sẽ mở dần theo tiến độ.</p>
+    <p>Các bài kiểm tra mở dần theo lịch học của lớp. Chọn lớp rồi bấm vào bài đã mở để làm.</p>
   </header>
+
+  <div class="lop">
+    <label for="lop">Bạn học lớp nào?</label>
+    <select id="lop"></select>
+    <p id="lopNote"></p>
+  </div>
 
   <ol class="path" id="path"></ol>
 
@@ -82,6 +93,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;}
   <footer>TOEIC A · Mock test · Lớp TOA117110 · TOA120023 · TOA122624</footer>
 </div>
 
+<script src="lich.js?v=1"></script>
 <script>
 /* Danh sách bài theo lịch học.
    Muốn mở một bài: điền tên file (đúng như trên GitHub) vào "file".
@@ -97,15 +109,24 @@ const TESTS = [
 ];
 
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-document.getElementById('path').innerHTML = TESTS.map(t => {
-  const open = !!t.file;
-  const cls = 'stop' + (open ? ' open' : '') + (t.big ? ' big' : '');
-  const action = open
-    ? '<a class="go" href="' + encodeURI(t.file) + '"><span>Làm bài</span><i>' + esc(t.detail) + '</i></a>'
-    : '<p class="meta">' + esc(t.detail) + '</p><span class="soon">Chưa mở</span>';
-  return '<li class="' + cls + '"><div class="dot" aria-label="Buổi ' + t.session + '"><small>Buổi</small><b>' + t.session + '</b></div>'
-       + '<div class="body"><p class="name">' + esc(t.name) + '</p>' + action + '</div></li>';
-}).join('');
+const sel = document.getElementById('lop'), codes = Object.keys(LICH.LOP);
+sel.innerHTML = '<option value="">— Chọn lớp —</option>' + codes.map(c => '<option value="' + c + '">' + c + ' (' + esc(LICH.LOP[c].ten) + ')</option>').join('');
+sel.value = codes.includes(LICH.get()) ? LICH.get() : (codes.length === 1 ? codes[0] : '');
+function ve(){
+  const lop = sel.value;
+  document.getElementById('lopNote').textContent = LICH.gv() ? '👩‍🏫 Chế độ giáo viên: mở hết mọi bài.' : lop ? 'Bài mở theo lịch học của lớp. Làm rồi vẫn làm lại được.' : 'Chọn lớp để thấy bài đã mở.';
+  document.getElementById('path').innerHTML = TESTS.map(t => {
+    const open = !!t.file && LICH.mo(lop, t.session), d = lop && t.file ? LICH.ngay(lop, t.session) : null;
+    const cls = 'stop' + (open ? ' open' : '') + (t.big ? ' big' : '');
+    const action = open
+      ? '<a class="go" href="' + encodeURI(t.file) + '"><span>Làm bài</span><i>' + esc(t.detail) + '</i></a>'
+      : '<p class="meta">' + esc(t.detail) + '</p><span class="soon">' + (d ? '🔒 Mở ' + LICH.chu(d) : t.file && !lop ? 'Chọn lớp để mở' : t.file ? 'Chưa mở' : 'Làm tại lớp') + '</span>';
+    return '<li class="' + cls + '"><div class="dot" aria-label="Buổi ' + t.session + '"><small>Buổi</small><b>' + t.session + '</b></div>'
+         + '<div class="body"><p class="name">' + esc(t.name) + '</p>' + action + '</div></li>';
+  }).join('');
+}
+sel.onchange = () => { LICH.chon(sel.value); ve(); };
+ve();
 </script>
 </body>
 </html>
